@@ -40,37 +40,37 @@ TestIterator.java
 
 TestPerformance.java
 
-	Tests were executed with REPS = 1000000 for each SIZE.
-	Running times were recorded from the Gradle test report
-	(build/reports/tests/test/index.html) in milliseconds.
+	Tests were executed 3 times for each SIZE (10, 100, 1000, and 10000)
+	with REPS = 1000000. Running times were recorded in milliseconds from
+	the Gradle test report (build/reports/tests/test/index.html).
 
 	SIZE 10
-	                          #1
-	testArrayListAddRemove:   52
-	testLinkedListAddRemove:  21
-	testArrayListAccess:      6
-	testLinkedListAccess:     10
+	                          #1   #2   #3
+	testArrayListAddRemove:   49   49   54
+	testLinkedListAddRemove:  22   19   22
+	testArrayListAccess:      7    8    7
+	testLinkedListAccess:     9    9    10
 
 	SIZE 100
-	                          #1
-	testArrayListAddRemove:   68
-	testLinkedListAddRemove:  34
-	testArrayListAccess:      12
-	testLinkedListAccess:     20
+	                          #1   #2   #3
+	testArrayListAddRemove:   75   66   66
+	testLinkedListAddRemove:  20   21   27
+	testArrayListAccess:      8    9    14
+	testLinkedListAccess:     21   17   20
 
 	SIZE 1000
-	                          #1
-	testArrayListAddRemove:   141
-	testLinkedListAddRemove:  30
-	testArrayListAccess:      13
-	testLinkedListAccess:     249
+	                          #1   #2   #3
+	testArrayListAddRemove:   147  224  205
+	testLinkedListAddRemove:  26   27   33
+	testArrayListAccess:      15   12   13
+	testLinkedListAccess:     263  399  404
 
 	SIZE 10000
-	                          #1
-	testArrayListAddRemove:   1026
-	testLinkedListAddRemove:  20
-	testArrayListAccess:      12
-	testLinkedListAccess:     2924
+	                          #1   #2   #3
+	testArrayListAddRemove:   1971 1598 1973
+	testLinkedListAddRemove:  34   32   46
+	testArrayListAccess:      17   19   22
+	testLinkedListAccess:     4837 4676 5140
 
 	listAccess - which type of List is better to use, and why?
 
@@ -78,9 +78,9 @@ TestPerformance.java
 		because it uses an underlying array with direct index lookup.
 		LinkedList.get(index) is O(n) because it must traverse the
 		linked nodes from the beginning to reach the desired index.
-		Our data confirms this: ArrayList access stays flat at ~6-13ms
-		across all sizes, while LinkedList access grows from 10ms to
-		2924ms as size increases from 10 to 10000.
+		Our data confirms this: ArrayList access stays flat at ~7-22ms
+		across all sizes, while LinkedList access grows from 9ms to
+		4837ms as size increases from 10 to 10000.
 
 	listAddRemove - which type of List is better to use, and why?
 
@@ -88,5 +88,5 @@ TestPerformance.java
 		LinkedList.add(0, element) and LinkedList.remove(0) are O(1)
 		because they only update the head pointer. ArrayList.add(0, element)
 		and ArrayList.remove(0) are O(n) because all existing elements must
-		be shifted. Our data confirms this: LinkedList stays flat at ~20-34ms
-		while ArrayList grows from 52ms to 1026ms as size increases.
+		be shifted. Our data confirms this: LinkedList stays flat at ~19-46ms
+		while ArrayList grows from 49ms to 1973ms as size increases.
